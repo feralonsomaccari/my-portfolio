@@ -87,13 +87,17 @@ h1 {
   left: -4px;
 }
 
+.heder__handler {
+  margin-bottom: 1rem;
+}
+
 .header__title {
   width: 100%;
   font-size: 1.5em;
   text-align: center;
   font-weight: 300;
   margin: 0.5rem 0;
-  margin-bottom: 1rem;
+  margin-bottom: 0.2rem;
 }
 
 .bandage {

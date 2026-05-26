@@ -189,6 +189,56 @@ main {
   font-size: 1em;
 }
 
+.project {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--blob-dark-color);
+  border-radius: 0.6rem;
+  text-decoration: none;
+  color: inherit;
+  max-width: 560px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project:hover {
+  border-color: var(--main-special-color);
+  transform: translateY(-2px);
+}
+
+.section--dark .project {
+  border-color: var(--text-color-dark);
+}
+
+.project__img {
+  flex-shrink: 0;
+  border-radius: 0.4rem;
+}
+
+.project__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.project__title {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.project__desc {
+  font-size: 0.85em;
+  margin: 0;
+}
+
+.project__link {
+  font-size: 0.85em;
+  color: var(--main-special-color);
+  margin-top: 0.25rem;
+}
+
 .hi {
   text-align: left;
   font-size: 1.5em;

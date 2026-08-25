@@ -2,12 +2,13 @@
   --main-color: #fff;
   --main-bg-color: #fff;
   --dark-bg-color: #191919;
-  --text-color: #949494;
+  --text-muted-dark: #b2b2b2;
   --text-color-dark: #323232;
   --link-color: inherit;
   --link-color-dark: #949494;
   --main-blue: #2d8cf0;
   --main-special-color: #debb7e;
+  --special-text-color: #8c6d1f;
   --blob-color: #bcbcbc;
   --blob-dark-color: #f0e7e7;
 }
@@ -128,12 +129,12 @@ main {
 }
 
 .text {
-  opacity: 1;
+  color: var(--text-color-dark);
   line-height: 1.5em;
 }
 
 .text--dark {
-  opacity: 0.666;
+  color: var(--text-muted-dark);
 }
 
 .link {
@@ -167,11 +168,13 @@ main {
 
 .link--resume {
   font-size: 1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-.link--resume::after {
-  top: 1.1rem;
-  font-size: 1em;
+.link__icon {
+  flex-shrink: 0;
 }
 
 .section {
@@ -235,8 +238,12 @@ main {
 
 .project__link {
   font-size: 0.85em;
-  color: var(--main-special-color);
+  color: var(--special-text-color);
   margin-top: 0.25rem;
+}
+
+.section--dark .project__link {
+  color: var(--main-special-color);
 }
 
 .hi {
@@ -311,6 +318,10 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.section--dark .job__img {
+  background: var(--dark-bg-color);
 }
 
 .job__experience-list {

@@ -1,46 +1,49 @@
-const handleThemeToggle = () => {
+const THEME_KEY = "theme";
+
+const applyTheme = (isDark) => {
   const body = document.querySelector(".wrapper");
-  const texts = document.querySelectorAll(".text")
-  const links = document.querySelectorAll(".link")
-  const sections = document.querySelectorAll(".section")
-  const LampAnimation = document.querySelector(".lamp");
-  const bodyClasses = [...body.classList];
+  const themeSwitch = document.querySelector(".toggle");
+  const lampAnimation = document.querySelector(".lamp");
 
-  const lightBgColor = "#fff"
-  const darkBgColor = "#191919"
+  const lightBgColor = "#fff";
+  const darkBgColor = "#191919";
 
-  if (bodyClasses.some(className => className === "body--dark")) {
-    body.classList.remove("body--dark");
-    document.documentElement.style.background = lightBgColor;
-    body.classList.remove("body--dark");
-  } else {
-    document.documentElement.style.background = darkBgColor;
-    body.classList.add("body--dark");;
+  document.documentElement.style.background = isDark ? darkBgColor : lightBgColor;
+  body.classList.toggle("body--dark", isDark);
+  lampAnimation.classList.toggle("lamp--dark", isDark);
+  themeSwitch.checked = isDark;
+
+  document.querySelectorAll(".text").forEach(text => text.classList.toggle("text--dark", isDark));
+  document.querySelectorAll(".link").forEach(link => link.classList.toggle("link--dark", isDark));
+  document.querySelectorAll(".section").forEach(section => section.classList.toggle("section--dark", isDark));
+};
+
+const storeTheme = (isDark) => {
+  try {
+    localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+  } catch (error) {
+    // Storage can be unavailable (private mode, blocked cookies) - the theme still applies for this visit.
   }
+};
 
-  texts.forEach(texts => {
-    const textClasses = [...texts.classList];
-    textClasses.some(className => className === "text--dark")
-      ? texts.classList.remove("text--dark")
-      : texts.classList.add("text--dark")
-  })
-  links.forEach(links => {
-    const textClasses = [...links.classList];
-    textClasses.some(className => className === "link--dark")
-      ? links.classList.remove("link--dark")
-      : links.classList.add("link--dark")
-  });
-  sections.forEach(links => {
-    const textClasses = [...links.classList];
-    textClasses.some(className => className === "section--dark")
-      ? links.classList.remove("section--dark")
-      : links.classList.add("section--dark")
-  });
+const getStoredTheme = () => {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null;
+  }
+};
 
-  [...LampAnimation.classList].some(className => className === "lamp--dark")
-    ? LampAnimation.classList.remove("lamp--dark")
-    : LampAnimation.classList.add("lamp--dark")
+const handleThemeToggle = () => {
+  const isDark = !document.querySelector(".wrapper").classList.contains("body--dark");
+  applyTheme(isDark);
+  storeTheme(isDark);
+};
 
+const initTheme = () => {
+  const storedTheme = getStoredTheme();
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(storedTheme ? storedTheme === "dark" : prefersDark);
 };
 
 function triggerFireworks(event) {
@@ -76,4 +79,10 @@ function triggerFireworks(event) {
 }
 
 document.querySelector(".toggle").addEventListener("click", handleThemeToggle);
+
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", event => {
+  if (!getStoredTheme()) applyTheme(event.matches);
+});
+
+initTheme();
 

@@ -32,13 +32,25 @@
   <meta name="twitter:image:alt" content="Fernando Maccari - Senior Full Stack Engineer Portfolio">
 
   <link rel="apple-touch-icon" sizes="180x180" href="src/apple-touch-icon.png">
-  <link rel="icon" sizes="32x32" href="favicon-32x32.ico">
-  <link rel="icon" sizes="16x16" href="favicon-16x16.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link href="https://feralonsomaccari.github.io/my-portfolio/" rel="canonical">
   <link rel="manifest" href="site.webmanifest">
   <link rel="mask-icon" href="src/safari-pinned-tab.svg" color="#5bbad5">
   <meta name="msapplication-TileColor" content="#da532c">
   <link rel="stylesheet" href="main.css" />
+
+  <script>
+    // Paint the stored theme's background before first render to avoid a flash of the wrong theme.
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var isDark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.style.background = isDark ? "#191919" : "#fff";
+      } catch (error) { }
+    })();
+  </script>
 
   <title>Fernando Maccari - Senior Full Stack Engineer</title>
 
@@ -73,7 +85,6 @@
           </div>
           <h1 class="header__title">Fernando Maccari - Senior Full Stack Engineer</h1>
           <span class="header__handler">@feralonsomaccari</span>
-          <!-- <div class="bandage">Senior Full Stack Developer</div> -->
         </div>
         <nav class="main-nav">
           <a class="link main-nav__link" href="#resume">Experience</a>
@@ -109,7 +120,7 @@
   <main>
     <section class="section hi">
       <blockquote class="section__content">
-        <h2 class="text hi__title">Hello There! I'm a Full Stack Software Engineer with 9 years of experience.
+        <h2 class="text hi__title">Hello There! I'm a Full Stack Software Engineer with 10 years of experience.
           <br> Currently contributing to one of the leading financial news platforms through <a
             href="https://www.wizeline.ai/" target="_blank" rel="noopener noreferrer" class="link">Wizeline</a>.
           <br> Working remotely from
@@ -124,7 +135,13 @@
         <h2 class="text section__title">EXPERIENCE</h2>
         <nav class="resume__download-container">
           <small><a class="link link--resume" href="src/fer-alonso-maccari-en.pdf" target="_blank"
-              rel="noopener noreferrer"> Download Resume in PDF</a></small>
+              rel="noopener noreferrer"><svg class="link__icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                focusable="false">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>Download Resume in PDF</a></small>
         </nav>
 
         <article class="job">
@@ -134,15 +151,18 @@
             </div>
             <div>
               <h3 class="job__title">
-                Staff Software Developer (Remote)</h3>
+                Staff Software Engineer (Remote)</h3>
               <h4 class="job__place">
                 <a href="https://www.wizeline.ai/" target="_blank" rel="noopener noreferrer" class="link">Wizeline</a>
               </h4>
               <ul class="job__experience-list">
                 <li class="text job__desc">Enhanced <a class="link" href="https://www.barrons.com/" target="_blank"
-                    rel="noopener noreferrer">Barrons.com</a> and  <a class="link" href="https://www.marketwatch.com/" target="_blank"
-                    rel="noopener noreferrer">Marketwatch.com</a> some of the leading financial news platforms, with new features that
-                  improved site performance and user navigation experience.</li>
+                    rel="noopener noreferrer">Barrons.com</a> and <a class="link" href="https://www.marketwatch.com/"
+                    target="_blank" rel="noopener noreferrer">MarketWatch.com</a>, two leading financial news platforms,
+                  with new features that improved site performance and the user navigation experience.</li>
+                <li class="text job__desc">Integrated AI into the team's development workflow by creating shared
+                  guidelines and reusable agent skills, making AI-assisted development more consistent and repeatable
+                  across the team.</li>
                 <li class="text job__desc">Ensure compliance with accessibility (A11Y) standards by identifying and
                   resolving
                   usability
@@ -174,6 +194,8 @@
                   alt="Javascript" width="85" height="20">
                 <img src="https://img.shields.io/badge/next.js-323330?style=flat-square&logo=nextdotjs&logoColor=white"
                   alt="NextJS" width="65" height="20">
+                <img src="https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white"
+                  alt="Claude" width="65" height="20">
               </div>
               <p class="text job__period">Nov 2025 - present</p>
             </div>
@@ -188,7 +210,7 @@
             </div>
             <div>
               <h3 class="job__title">
-                Senior Software Developer (Remote)</h3>
+                Senior Software Engineer (Remote)</h3>
               <h4 class="job__place">
                 <a href="https://intive.com/" target="_blank" rel="noopener noreferrer" class="link">Intive</a>
               </h4>
@@ -219,7 +241,7 @@
                 <img src="https://img.shields.io/badge/next.js-323330?style=flat-square&logo=nextdotjs&logoColor=white"
                   alt="NextJS" width="65" height="20">
               </div>
-              <p class="text job__period">Nov 2020 - Nov 2025</p>
+              <p class="text job__period">Nov 2020 - Nov 2025 (5 years)</p>
             </div>
           </div>
         </article>
@@ -231,8 +253,8 @@
                 loading="lazy"></img>
             </div>
             <div>
-              <h3 class="job__title">Software Developer</h3>
-              <h4 class="job__place"><a href="https://www.unr.edu.ar/en" target="_blank" rel="noopener noreferrer"
+              <h3 class="job__title">Software Engineer</h3>
+              <h4 class="job__place"><a href="https://unr.edu.ar/en/" target="_blank" rel="noopener noreferrer"
                   class="link">UNR</a>
               </h4>
               <ul class="job__experience-list">
@@ -280,8 +302,8 @@
               <img width="70" height="70" src="src/endata-logo.webp" alt="Endata" loading="lazy">
             </div>
             <div>
-              <h3 class="job__title">Software Developer</h3>
-              <h4 class="job__place"><a href="http://endata.com.ar/" target="_blank" rel="noopener noreferrer"
+              <h3 class="job__title">Software Engineer</h3>
+              <h4 class="job__place"><a href="https://endata.com.ar/" target="_blank" rel="noopener noreferrer"
                   class="link">Endata</a>
               </h4>
               <ul class="job__experience-list">

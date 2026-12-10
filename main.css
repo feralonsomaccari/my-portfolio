@@ -825,3 +825,41 @@ footer {
 .toggle:checked+.slider:before {
   transform: translateX(30px);
 }
+
+/* Certifications */
+.cert__list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  max-width: 560px;
+}
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--blob-dark-color);
+}
+.cert:last-child {
+  border-bottom: none;
+}
+.section--dark .cert {
+  border-color: var(--text-color-dark);
+}
+.cert__name {
+  font-weight: 600;
+}
+.cert__meta {
+  font-size: 0.85em;
+  margin: 0;
+  opacity: 0.8;
+}
+.cert__img {
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+}
+.cert__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}

@@ -86,3 +86,20 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", eve
 
 initTheme();
 
+
+// Keep "present" durations current, e.g. "(1 year, 2 months)". Counts the start month, like the other entries.
+const formatDuration = (since) => {
+  const [year, month] = since.split("-").map(Number);
+  const now = new Date();
+  const totalMonths = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month) + 1;
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts = [];
+  if (years) parts.push(`${years} year${years > 1 ? "s" : ""}`);
+  if (months) parts.push(`${months} month${months > 1 ? "s" : ""}`);
+  return `(${parts.join(", ")})`;
+};
+
+document.querySelectorAll("[data-since]").forEach(el => {
+  el.textContent = formatDuration(el.dataset.since);
+});

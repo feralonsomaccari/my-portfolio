@@ -212,6 +212,11 @@ main {
   flex-shrink: 0;
 }
 
+.link__icon--inline {
+  vertical-align: -0.15em;
+  margin-left: 0.15em;
+}
+
 .section {
   padding: 2rem;
   margin-top: 1rem;

@@ -11,6 +11,7 @@
   --special-text-color: #8c6d1f;
   --blob-color: #bcbcbc;
   --blob-dark-color: #f0e7e7;
+  --resume-gap: 3rem;
 }
 
 * {
@@ -163,6 +164,7 @@ main {
 }
 
 .resume__download-container small {
+  display: flex;
   margin-top: 0.5rem;
 }
 
@@ -170,7 +172,40 @@ main {
   font-size: 1em;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  box-shadow: 3px 3px currentColor;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* timeline line flowing out of the button's bottom border down to the first job logo */
+.link--resume::after {
+  content: '';
+  position: absolute;
+  left: 32px;
+  top: 100%;
+  width: 2px;
+  height: calc(var(--resume-gap) + 8px);
+  background: linear-gradient(currentColor, var(--blob-dark-color));
+  pointer-events: none;
+}
+
+.link--dark.link--resume::after {
+  background: linear-gradient(currentColor, var(--text-color-dark));
+}
+
+.link--resume:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px currentColor;
+}
+
+.link--resume:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 currentColor;
 }
 
 .link__icon {
@@ -274,7 +309,7 @@ main {
 }
 
 .job:first-of-type {
-  margin-top: 1.5rem;
+  margin-top: var(--resume-gap);
 }
 
 .job:last-child {

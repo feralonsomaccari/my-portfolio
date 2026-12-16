@@ -365,14 +365,23 @@ main {
 }
 
 .job .job__desc {
+  position: relative;
   margin: 0.5rem 0;
+  padding-left: 1.1rem;
   list-style: none;
+}
+
+.job .job__desc::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  opacity: 0.6;
 }
 
 .job .text--dark.job__desc {
   background: none;
   border: none;
-  padding: 0;
+  padding: 0 0 0 1.1rem;
   box-shadow: none;
 }
 

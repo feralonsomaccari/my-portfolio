@@ -103,3 +103,19 @@ const formatDuration = (since) => {
 document.querySelectorAll("[data-since]").forEach(el => {
   el.textContent = formatDuration(el.dataset.since);
 });
+
+// Copy email to clipboard; mailto links fail for webmail users with no mail app set up.
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  const status = btn.parentElement.querySelector(".email-copy__status");
+  let timer;
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      status.textContent = "Copied!";
+    } catch (error) {
+      status.textContent = "Copy failed, select the address instead";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { status.textContent = ""; }, 2000);
+  });
+});

@@ -301,6 +301,31 @@ main {
   line-height: 1.56em;
 }
 
+.email-copy__address {
+  user-select: all;
+}
+
+.email-copy__btn {
+  padding: 0.2rem;
+  margin-left: 0.15rem;
+  border: none;
+  border-radius: 0.2rem;
+  background: none;
+  color: inherit;
+  vertical-align: -0.2em;
+  cursor: pointer;
+}
+
+.email-copy__btn:hover,
+.email-copy__btn:focus-visible {
+  outline: 1px solid currentColor;
+}
+
+.email-copy__status {
+  margin-left: 0.25rem;
+  font-size: 0.9em;
+}
+
 .hi__title .link::after {
   top: 2rem;
 }

@@ -35,6 +35,7 @@ body {
 
 .wrapper {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 15rem fit-content(50px auto) 5rem;
   grid-template-areas:
     "header"
@@ -120,7 +121,9 @@ h1 {
 .main-nav {
   width: 100%;
   display: flex;
-  justify-content: space-evenly;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
   z-index: 1;
   margin-bottom: 1.5rem;
 }
@@ -362,6 +365,75 @@ main {
 
 .section--dark .job__img {
   background: var(--dark-bg-color);
+}
+
+.job__period--group {
+  margin: -1rem 0 1.5rem 0;
+}
+
+.job__logo--tile {
+  box-sizing: border-box;
+  padding: 8px;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.job__roles .job__grid {
+  margin-bottom: 2rem;
+}
+
+/* Vendors sit beside the main line, which runs straight through */
+.section__content .job .job__roles .job__grid::before {
+  display: none;
+}
+
+/* Connector: main line -> each vendor logo */
+.job__roles .job__img::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: calc(35px + 1.5rem);
+  border-top: solid 1px var(--blob-dark-color);
+}
+
+.section--dark .job__roles .job__img::after {
+  border-top-color: var(--text-color-dark);
+}
+
+@media (max-width: 40rem) {
+  .job__roles {
+    margin-left: calc(-70px - 1.5rem);
+  }
+
+  .job__roles .job__img::after {
+    display: none;
+  }
+
+  /* Vendor logos: smaller stops centered on the main line */
+  .job__roles .job__img {
+    width: 40px;
+    height: 40px;
+    margin: 0 15px;
+  }
+
+  .job__roles .job__img img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.job__role {
+  margin-bottom: 1.5rem;
+}
+
+.job__role-title {
+  margin: 0;
+  font-size: 0.95em;
+}
+
+.job__role .job__period {
+  margin: 0.25rem 0 0.5rem 0;
 }
 
 .job__experience-list {
@@ -804,6 +876,7 @@ footer {
 
   .main-nav {
     justify-content: flex-start;
+    column-gap: 0;
   }
 
   .main-nav__link:not(:first-child) {

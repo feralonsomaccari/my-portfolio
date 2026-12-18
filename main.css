@@ -8,6 +8,7 @@
   --link-color-dark: #949494;
   --main-blue: #2d8cf0;
   --main-special-color: #debb7e;
+  --mate-circle-color: #7fb8e6;
   --special-text-color: #8c6d1f;
   --blob-color: #bcbcbc;
   --blob-dark-color: #f0e7e7;
@@ -78,6 +79,10 @@ h1 {
   background-color: var(--main-special-color);
 }
 
+
+.header__image-container {
+  background-color: var(--mate-circle-color);
+}
 
 .aboutme__image_container {
   margin-top: 2rem;
